@@ -2,6 +2,8 @@
 
 Site statique Astro + Tailwind CSS, indépendant du dépôt de l’application Android.
 
+**En ligne :** [loady-site.vercel.app](https://loady-site.vercel.app) · **Application :** [DazBot13-boopt/dazdownloader](https://github.com/DazBot13-boopt/dazdownloader) · **Fiche du projet :** [dev-chris06.github.io/projets/loady.html](https://dev-chris06.github.io/projets/loady.html)
+
 ## Développement
 
 Prérequis : Node.js 22.22 ou supérieur.
