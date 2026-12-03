@@ -22,8 +22,8 @@ const screens = [
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="hero-platform">Application Android · Code source public</p>
-            <h1>Télécharge tes vidéos sur Android.</h1>
+            <div class="availability"><span class="availability-dot" aria-hidden="true"></span> Disponible sur Android</div>
+            <h1>Télécharge tes vidéos <span>sur Android.</span></h1>
             <p class="hero-lead">Colle un lien ou partage-le avec Loady, choisis un format disponible et enregistre le fichier sur ton téléphone.</p>
             <div class="hero-actions">
               <a class="button button-primary" href={apkUrl} download>
@@ -37,13 +37,15 @@ const screens = [
               {platforms.map((platform) => <span>{platform}</span>)}
             </div>
           </div>
-          <figure class="hero-art">
+          <div class="hero-art" aria-label="Aperçu de l’application Loady">
+            <div class="hero-orbit" aria-hidden="true"></div>
             <div class="phone-frame">
               <img class="app-screen-dark" src="/images/loady-1.17-accueil-sombre.jpg" alt="Accueil de Loady 1.17.0 en thème sombre, avec les sept plateformes et le menu en verre" width="1080" height="2340" fetchpriority="high" />
               <img class="app-screen-light" src="/images/loady-1.17-accueil-clair.jpg" alt="Accueil de Loady 1.17.0 en thème clair, avec les sept plateformes et le menu en verre" width="1080" height="2340" loading="lazy" />
             </div>
-            <figcaption>Loady 1.17.0</figcaption>
-          </figure>
+            <div class="float-card float-two" aria-hidden="true"><span class="float-wave"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Un lien, un fichier</strong><small>Le parcours Loady</small></span></div>
+            <div class="float-card float-one" aria-hidden="true"><span class="float-check"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>À retrouver sur ton téléphone</strong><small>Ton téléchargement, à toi</small></span></div>
+          </div>
         </div>
       </div>
     </section>
