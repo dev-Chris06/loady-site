@@ -34,10 +34,9 @@ verrouillées, bloque les alertes npm de niveau modéré ou supérieur, vérifie
 les fichiers Astro/TypeScript et compile les trois pages à chaque push sur
 `main` et pour les pull requests.
 
-Certains modules natifs d’Astro ne sont pas disponibles sous Termux/Android.
-Dans cet environnement, la vérification et la compilation sont à effectuer
-sur Linux via la CI ; une erreur de chargement de ces modules ne permet pas
-de conclure sur la validité du code du site.
+La vérification et la compilation fonctionnent dans l’environnement Termux
+utilisé pour cette version. Si un module natif manque sur un autre appareil,
+la CI Linux permet de vérifier le même code et les dépendances verrouillées.
 
 ## Téléchargement Android
 
@@ -69,7 +68,7 @@ présentation « sans serveur Loady » ne signifie pas « sans service externe �
 - `src/data/site.ts` : liens (APK, dépôt, contact), équipe, version Android minimale.
 - `src/layouts/BaseLayout.astro` : métadonnées, thème et structure HTML.
 - `src/styles/global.css` : styles responsive et thèmes.
-- `public/images/` : captures de l’application fournies pour la maquette.
+- `public/images/` : captures réelles de Loady 1.17.0, en thèmes clair et sombre.
 - `site.md`, `plan.md`, `wireframe.md` : cadrage, textes et plan de réalisation.
 
 ## Contributions et licence
