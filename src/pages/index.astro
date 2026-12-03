@@ -6,12 +6,11 @@ import { links, minAndroid, team } from "../data/site";
 
 const apkUrl = links.apkArm64;
 const releaseUrl = links.releases;
-const platforms = ["YouTube", "TikTok", "Instagram", "Snapchat", "Facebook", "X", "Pinterest", "Threads"];
+const platforms = ["TikTok", "Instagram", "Snapchat", "X", "Facebook", "Pinterest", "Threads"];
 const screens = [
-  { src: "/images/11.jpg", alt: "Loady affiche l’aperçu d’une vidéo et les qualités disponibles", title: "Choisis ce qui te convient", caption: "Les options disponibles pour ce lien" },
-  { src: "/images/10.jpg", alt: "Écran Loady montrant un téléchargement en cours", title: "Suis le téléchargement", caption: "Une progression visible dans l’app" },
-  { src: "/images/5.jpg", alt: "Historique des téléchargements dans Loady en thème sombre", title: "Retrouve tes téléchargements", caption: "Un historique à portée de main" },
-  { src: "/images/3.jpg", alt: "Écran d’accueil de Loady en thème clair", title: "À ton goût", caption: "Interface claire ou sombre" },
+  { src: "/images/loady-1.17-formats.jpg", alt: "Loady 1.17.0 : choix entre une vidéo MP4 et une piste audio MP3", title: "Formats disponibles" },
+  { src: "/images/loady-1.17-telechargement.jpg", alt: "Loady 1.17.0 : progression d’un téléchargement avec le bouton Annuler", title: "Téléchargement" },
+  { src: "/images/loady-1.17-historique.jpg", alt: "Loady 1.17.0 : liste des fichiers téléchargés dans l’historique", title: "Historique" },
 ];
 ---
 
@@ -23,80 +22,65 @@ const screens = [
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="availability"><span class="availability-dot"></span> Disponible sur Android</div>
-            <h1>Tes vidéos,<br /><span>directement</span><br />sur ton téléphone.</h1>
-            <p class="hero-lead">Copie un lien, choisis la qualité disponible et retrouve le fichier sur ton téléphone. Simplement.</p>
+            <p class="hero-platform">Application Android · Code source public</p>
+            <h1>Télécharge tes vidéos sur Android.</h1>
+            <p class="hero-lead">Colle un lien ou partage-le avec Loady, choisis un format disponible et enregistre le fichier sur ton téléphone.</p>
             <div class="hero-actions">
               <a class="button button-primary" href={apkUrl} download>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Télécharger l’APK Android
+                Télécharger Loady
               </a>
-              <a class="button button-secondary" href="#comment">Découvrir Loady <span aria-hidden="true">↓</span></a>
+              <a class="hero-help" href="#installer">Comment installer l’APK ?</a>
             </div>
-            <p class="hero-note">APK officiel · distribution via GitHub · Android uniquement</p>
-            <div class="trust-row" aria-label="À propos de Loady">
-              <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 3 8 7 10 4-2 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Fichiers sur ton téléphone</span>
-              <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/><path d="M5 4h14"/></svg>Qualité selon le média</span>
-              <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6m-6 4h6m-6 4h3"/></svg>Historique intégré</span>
+            <p class="hero-note">{minAndroid} ou plus récent · APK officiel sur GitHub</p>
+            <div class="hero-platforms" aria-label="Plateformes prises en charge">
+              {platforms.map((platform) => <span>{platform}</span>)}
             </div>
           </div>
-          <div class="hero-art" aria-label="Aperçu de l’application Loady">
-            <div class="hero-orbit" aria-hidden="true"></div>
-            <div class="phone-frame"><img src="/images/4.jpg" alt="Écran d’accueil de Loady en thème sombre" width="540" height="1170" fetchpriority="high" /></div>
-            <div class="float-card float-two" aria-hidden="true"><span class="float-wave"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Un lien, un fichier</strong><small>Le parcours Loady</small></span></div>
-            <div class="float-card float-one" aria-hidden="true"><span class="float-check"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>À retrouver sur ton téléphone</strong><small>Ton téléchargement, à toi</small></span></div>
-          </div>
+          <figure class="hero-art">
+            <div class="phone-frame">
+              <img class="app-screen-dark" src="/images/loady-1.17-accueil-sombre.jpg" alt="Accueil de Loady 1.17.0 en thème sombre, avec les sept plateformes et le menu en verre" width="1080" height="2340" fetchpriority="high" />
+              <img class="app-screen-light" src="/images/loady-1.17-accueil-clair.jpg" alt="Accueil de Loady 1.17.0 en thème clair, avec les sept plateformes et le menu en verre" width="1080" height="2340" loading="lazy" />
+            </div>
+            <figcaption>Loady 1.17.0</figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="problem-band" aria-label="Ce que Loady change">
-      <div class="container problem-inner">
-        <p>Une vidéo enregistrée peut rester <strong>dans l’application où tu l’as trouvée.</strong></p>
-        <span class="problem-arrow" aria-hidden="true">→</span>
-        <p>Loady t’aide à la retrouver comme <strong>un fichier sur ton téléphone.</strong></p>
       </div>
     </section>
 
     <section class="section" id="comment">
       <div class="container">
-        <span class="eyebrow">Simple comme un lien</span>
-        <h2 class="section-heading">Du lien au fichier<br />en trois étapes.</h2>
-        <p class="section-copy">Pas besoin de chercher dans plusieurs menus. Tu partages le lien avec Loady, puis tu suis les options proposées.</p>
-        <div class="steps-grid">
-          <article class="step-card"><span class="step-num">01</span><h3>Copie le lien</h3><p>Récupère le lien de la vidéo dans l’application où tu l’as découverte.</p><span class="step-orb" aria-hidden="true"></span></article>
-          <article class="step-card"><span class="step-num">02</span><h3>Choisis une option</h3><p>Loady analyse le lien et te présente les qualités ou formats disponibles.</p><span class="step-orb" aria-hidden="true"></span></article>
-          <article class="step-card"><span class="step-num">03</span><h3>Télécharge et retrouve</h3><p>Lance le téléchargement, suis sa progression et retrouve le fichier sur ton téléphone.</p><span class="step-orb" aria-hidden="true"></span></article>
-        </div>
+        <h2 class="section-heading">Comment ça marche</h2>
+        <ol class="steps-grid">
+          <li class="step-card"><h3>Ajoute un lien</h3><p>Colle le lien d’une vidéo dans Loady ou partage-le depuis son application.</p></li>
+          <li class="step-card"><h3>Choisis le format</h3><p>Loady affiche les formats et les qualités disponibles pour ce lien.</p></li>
+          <li class="step-card"><h3>Télécharge</h3><p>Enregistre le fichier et retrouve-le dans le dossier choisi.</p></li>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="fonctionnalites">
       <div class="container feature-layout">
-        <div>
-          <span class="eyebrow">Pensé pour ton quotidien</span>
-          <h2 class="section-heading">Tout le parcours,<br />dans une app.</h2>
-          <p class="section-copy">Loady rassemble les étapes utiles, du lien copié au fichier téléchargé, dans une interface claire.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4zM8 10h8m-8 4h5"/></svg></span><h3>Options au choix</h3><p>Choisis parmi les formats et qualités proposés pour le média.</p></article>
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 18v3h14v-3"/></svg></span><h3>Fichiers accessibles</h3><p>Retrouve tes téléchargements sur ton téléphone, hors de l’app source.</p></article>
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Progression visible</h3><p>Garde un œil sur le téléchargement pendant qu’il avance.</p></article>
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14v16H5zM8 3v4m8-4v4M8 11h8m-8 4h6"/></svg></span><h3>Historique intégré</h3><p>Retrouve les éléments téléchargés depuis l’application.</p></article>
-        </div>
+        <h2 class="section-heading">Dans l’application</h2>
+        <dl class="feature-grid">
+          <div class="feature-card"><dt>Vidéo ou audio</dt><dd>Télécharge la vidéo ou sa piste audio, selon les options disponibles.</dd></div>
+          <div class="feature-card"><dt>Dossier au choix</dt><dd>Garde le dossier par défaut ou choisis où enregistrer tes fichiers.</dd></div>
+          <div class="feature-card"><dt>Historique</dt><dd>Retrouve et ouvre tes téléchargements depuis Loady.</dd></div>
+          <div class="feature-card"><dt>Thème clair ou sombre</dt><dd>Choisis l’affichage qui te convient dans les réglages.</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="section screens-section" aria-labelledby="screens-title">
       <div class="container">
         <div class="screens-head">
-          <div><span class="eyebrow">Un aperçu de Loady</span><h2 class="section-heading" id="screens-title">Une app qui va<br />droit au but.</h2></div>
-          <p class="section-copy">Découvre les écrans clés : aperçu du média, choix des options, suivi et historique.</p>
+          <h2 class="section-heading" id="screens-title">Aperçu de l’application</h2>
+          <p class="section-copy">Captures de Loady 1.17.0 sur Android.</p>
         </div>
         <div class="screens-grid">
           {screens.map((screen) => <article class="screen-card">
-            <div class="screen-device"><img src={screen.src} alt={screen.alt} width="540" height="1170" loading="lazy" decoding="async" /></div>
-            <p class="screen-caption"><strong>{screen.title}</strong><span>{screen.caption}</span></p>
+            <div class="screen-device"><img src={screen.src} alt={screen.alt} width="1080" height="2340" loading="lazy" decoding="async" /></div>
+            <p class="screen-caption"><strong>{screen.title}</strong></p>
           </article>)}
         </div>
       </div>
@@ -104,11 +88,10 @@ const screens = [
 
     <section class="section" id="plateformes">
       <div class="container">
-        <span class="eyebrow">Depuis tes apps préférées</span>
-        <h2 class="section-heading">Un même geste,<br />plusieurs plateformes.</h2>
-        <p class="section-copy">Copie le lien là où tu as trouvé ta vidéo et ouvre-le avec Loady.</p>
+        <h2 class="section-heading">Plateformes prises en charge</h2>
+        <p class="section-copy">La disponibilité des formats dépend du lien et de la plateforme.</p>
         <div class="platforms" aria-label="Plateformes prises en charge">
-          {platforms.map((platform) => <span class="platform-pill"><i class="platform-dot" aria-hidden="true"></i>{platform}</span>)}
+          {platforms.map((platform) => <span class="platform-pill">{platform}</span>)}
         </div>
         <p class="fine-print">La compatibilité dépend du lien, du contenu et de la disponibilité du média. Les plateformes citées restent indépendantes de Loady; leur nom n’implique aucun partenariat.</p>
       </div>
@@ -118,27 +101,26 @@ const screens = [
       <div class="container">
         <div class="privacy-panel">
           <div>
-            <span class="eyebrow">Ta vie privée compte</span><h2>Des fichiers sur ton téléphone. Une politique claire.</h2>
+            <h2>Confidentialité</h2>
             <ul class="privacy-points">
-              <li>Pas de compte : tes liens et tes fichiers restent sur ton téléphone.</li>
+              <li>Aucun compte à créer. Les fichiers sont enregistrés sur ton téléphone.</li>
               <li>Des statistiques d’utilisation via Firebase (Google), sans les liens que tu colles.</li>
               <li>Des notifications pour les annonces de l’équipe.</li>
               <li>Une vérification des nouvelles versions sur GitHub.</li>
             </ul>
           </div>
-          <a class="button button-secondary" href="/confidentialite/">Lire la politique complète <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="/confidentialite/">Lire la politique de confidentialité</a>
         </div>
       </div>
     </section>
 
     <section class="section" id="installer">
       <div class="container">
-        <span class="eyebrow">Installation</span>
-        <h2 class="section-heading">Installer Loady<br />en quelques minutes.</h2>
+        <h2 class="section-heading">Installer Loady</h2>
         <p class="section-copy">Loady n’est pas encore sur les stores : tu l’installes à partir du fichier APK officiel publié sur GitHub. Il faut {minAndroid} ou plus récent.</p>
         <div class="install-layout">
           <ol class="install-steps">
-            <li><strong>Télécharge l’APK</strong><span>Depuis ton téléphone Android, avec le bouton ci-contre. Le fichier fait environ 60 à 70 Mo.</span></li>
+            <li><strong>Télécharge Loady</strong><span>Depuis ton téléphone Android, utilise l’un des boutons de téléchargement.</span></li>
             <li><strong>Ouvre le fichier</strong><span>Touche la notification de fin de téléchargement, ou retrouve le fichier dans le dossier Téléchargements.</span></li>
             <li><strong>Autorise l’installation</strong><span>Si Android le demande, autorise ton navigateur ou ton gestionnaire de fichiers à installer des applications. Tu peux retirer cette autorisation ensuite.</span></li>
             <li><strong>Installe et ouvre Loady</strong><span>Loady te prévient lui-même quand une nouvelle version est disponible.</span></li>
@@ -147,30 +129,27 @@ const screens = [
             <p class="download-card-title">Dernière version<span data-release-version data-prefix=" : "></span></p>
             <a class="button button-primary" href={apkUrl} download>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              APK pour la plupart des téléphones
+              Télécharger Loady
             </a>
             <p class="download-card-meta">64 bits (arm64) <span data-release-size="app-arm64-v8a-release.apk"></span></p>
-            <a class="download-alt" href={links.apkArmv7} download>APK pour téléphone ancien ou d’entrée de gamme (32 bits)</a>
+            <a class="download-alt" href={links.apkArmv7} download>Télécharger Loady (32 bits)</a>
             <p class="download-card-meta">armeabi-v7a <span data-release-size="app-armeabi-v7a-release.apk"></span></p>
             <p class="download-card-help">Si l’installation échoue avec le premier fichier (« application non compatible »), prends la version 32 bits.</p>
           </div>
         </div>
         <div class="faq-list install-help">
-          <details><summary>« Application non installée » ou « non compatible »</summary><p>Ton téléphone est probablement en 32 bits : télécharge l’APK 32 bits ci-dessus. Vérifie aussi que tu as {minAndroid} ou plus récent.</p></details>
+          <details><summary>« Application non installée » ou « non compatible »</summary><p>Ton téléphone est probablement en 32 bits : télécharge Loady en version 32 bits ci-dessus. Vérifie aussi que tu as {minAndroid} ou plus récent.</p></details>
           <details><summary>Le fichier ne s’ouvre pas ou semble abîmé</summary><p>Le téléchargement a sans doute été interrompu. Supprime le fichier et recommence, de préférence en Wi-Fi.</p></details>
           <details><summary>La mise à jour est refusée</summary><p>Prends toujours l’APK sur ce site ou sur la page GitHub officielle : un APK venant d’ailleurs n’a pas la même signature et Android refusera de remplacer ton installation.</p></details>
-          <details><summary>Je suis sur ordinateur ou sur iPhone</summary><p>Loady fonctionne uniquement sur Android. Ouvre cette page sur ton téléphone Android pour télécharger l’APK.</p></details>
+          <details><summary>Je suis sur ordinateur ou sur iPhone</summary><p>Loady fonctionne uniquement sur Android. Ouvre cette page sur ton téléphone Android pour télécharger Loady.</p></details>
         </div>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="container">
-        <span class="eyebrow">Questions fréquentes</span>
-        <h2 class="section-heading">Avant de commencer.</h2>
+        <h2 class="section-heading">Questions fréquentes</h2>
         <div class="faq-list">
-          <details><summary>Loady est disponible sur quel appareil ?</summary><p>Loady est une application Android ({minAndroid} ou plus récent), distribuée pour l’instant au format APK. Elle n’existe pas sur iPhone.</p></details>
-          <details><summary>Comment installer l’APK ?</summary><p>Télécharge l’APK depuis le lien officiel, ouvre le fichier et suis les instructions d’Android. Ton appareil peut te demander d’autoriser temporairement l’installation depuis ton navigateur. Le détail est dans la section <a href="#installer">Installer</a>.</p></details>
           <details><summary>Où sont enregistrés les fichiers ?</summary><p>Par défaut, dans le dossier Téléchargements, sous Loady (<code>Download/Loady</code>). Tu peux choisir un autre dossier dans les réglages de l’app.</p></details>
           <details><summary>Quels formats et qualités sont disponibles ?</summary><p>Les options varient selon la vidéo et sa source. Loady affiche les formats et qualités disponibles pour le lien que tu as copié.</p></details>
           <details><summary>Pourquoi un lien peut-il ne pas fonctionner ?</summary><p>Un média privé, supprimé, protégé ou temporairement indisponible peut ne pas être accessible. La compatibilité peut aussi évoluer avec les changements des plateformes.</p></details>
@@ -181,9 +160,8 @@ const screens = [
 
     <section class="section" id="equipe">
       <div class="container">
-        <span class="eyebrow">L’équipe Loady</span>
-        <h2 class="section-heading">Qui fait Loady.</h2>
-        <p class="section-copy">Loady est développé par une petite équipe. Le code source est public sur GitHub.</p>
+        <h2 class="section-heading">L’équipe Loady</h2>
+        <p class="section-copy">Le code source de Loady est public sur GitHub.</p>
         <div class="team-grid">
           {team.map((member) => <a class="team-card" href={`https://github.com/${member.github}`}>
             <img src={`https://github.com/${member.github}.png?size=96`} alt="" width="48" height="48" loading="lazy" decoding="async" />
@@ -195,12 +173,11 @@ const screens = [
 
     <section class="final-cta" id="telechargement">
       <div class="container">
-        <span class="eyebrow">À toi de jouer</span>
-        <h2>Le prochain lien,<br />garde-le avec Loady.</h2>
-        <p>Installe Loady sur Android et retrouve tes vidéos comme des fichiers sur ton téléphone.</p>
+        <h2>Télécharger Loady</h2>
+        <p>La dernière version est disponible sur GitHub.</p>
         <a class="button button-primary" href={apkUrl} download>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Télécharger l’APK Android
+          Télécharger Loady
         </a>
         <small>{minAndroid} ou plus récent<span data-release-version data-prefix=" · version "></span> · source officielle : GitHub<br /><a href="#installer">Aide à l’installation et version 32 bits</a> · <a href={releaseUrl}>page de la version</a></small>
       </div>
